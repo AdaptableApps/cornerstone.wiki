@@ -7,22 +7,22 @@ Cornerstone is a low-code, off-line capable, cloud-connected, multi-platform fra
 ### Getting Started
 
 ## Linux
-[Setup](/linux/01_setup.md)
+[Setup](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/linux/01_setup.md)
 
-[Creating new System](/linux/01_new_system.md)
+[Creating new System](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/linux/01_new_system.md)
 
 ## macOS
-[Setup](/macos/01_setup.md)
+[Setup](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/macos/01_setup.md)
 
-[Creating new System](/macos/01_new_system.md)
+[Creating new System](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/macos/01_new_system.md)
 
 ## Windows
-[Setup](/windows/01_setup.md)
+[Setup](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/windows/01_setup.md)
 
-[Creating new System](/windows/01_new_system.md)
+[Creating new System](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/windows/01_new_system.md)
 
 ## Cornerstone Workbook
-[System Workbook](03_system_workbook.md)
+[System Workbook](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/03_system_workbook.md)
 
 ## How To
-[List](04_how_to.md)
+[List](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/04_how_to.md)

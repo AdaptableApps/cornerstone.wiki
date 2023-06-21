@@ -1,21 +1,23 @@
+## Home
+[Home](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki)
 
 ## Linux
-[Setup](/linux/01_setup.md)
+[Setup](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/linux/01_setup)
 
-[Creating new System](/linux/01_new_system.md)
+[Creating new System](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/linux/01_new_system)
 
 ## macOS
-[Setup](/macos/01_setup.md)
+[Setup](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/macos/01_setup)
 
-[Creating new System](/macos/01_new_system.md)
+[Creating new System](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/macos/01_new_system)
 
 ## Windows
-[Setup](/windows/01_setup.md)
+[Setup](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/windows/01_setup)
 
-[Creating new System](/windows/01_new_system.md)
+[Creating new System](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/windows/01_new_system)
 
 ## Cornerstone Workbook
-[System Workbook](03_system_workbook.md)
+[System Workbook](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/03_system_workbook)
 
-## How To
-[List](04_how_to.md)
+## FAQ
+[How To](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/04_how_to)

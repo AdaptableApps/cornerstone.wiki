@@ -1,7 +1,7 @@
 # Cornerstone Framework Wiki
 ## How To
 
-### Working with Custom Actions
+### Work with Custom Actions
 * In your Systems Cornerstone Workbook:
   * Add new row(s) to `CsViewSectionCsAction` sheet
     * Ensure to choose a unique `Id` for it

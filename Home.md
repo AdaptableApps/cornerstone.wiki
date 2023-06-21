@@ -22,7 +22,7 @@ Cornerstone is a low-code, off-line capable, cloud-connected, multi-platform fra
 [Creating new System](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/Windows-New-System)
 
 ## Cornerstone Workbook
-[System Workbook](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/System_Workbook)
+[System Workbook](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/System-Workbook)
 
 ## FAQ
 [How To](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/How-To)

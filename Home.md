@@ -3,6 +3,7 @@
 ## Introduction
 
 Cornerstone is a low-code, off-line capable, cloud-connected, multi-platform framework that allows building apps in a fraction of the time that work on all devices
+Whether you're building a new system, or modernizing an existing system, Cornerstone can help you get there faster.
 
 ### Getting Started
 

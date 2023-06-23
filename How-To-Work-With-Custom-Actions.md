@@ -2,7 +2,7 @@
 ## How To
 
 ### Work with Custom Actions
-* In your Systems Cornerstone Workbook:
+* In your `Systems Cornerstone Workbook`:
   * Add new row(s) to `CsViewSectionCsAction` sheet
     * Ensure to choose a unique `Id` for it
     * The code column is already pre-configured with a formula to create a unique code for it
@@ -26,7 +26,7 @@
     * `IsNew` determines if the row is new to to the system in this version or not - if this is false it will generate a update call in the version migration rather than a create call
   * Run your systems Source Dynamo scri{{CsSystemCode::CamelCase}} to generate the code for all the above
   * Open your systems api solution `{{CsSystemCode}}.api.server.aspnetcore.net` in your chosen `ide` - here after referred to as the `server` solution
-  * Open systems client solution `{{CsSystemCode}}.client.{{ClientPlatformTarget}}.aspnetcore.net` in your chosen `ide` - here after referred to as the `client` solution
+  * Open systems client solution `{{CsSystemCode}}.client.{{ClientPlatformTarget}}.net` in your chosen `ide` - here after referred to as the `client` solution
   
   * In either solution open the `{{CsSystemCode}}.core.net` project in the solution explorer:
     * Open the `Interfaces` folder:
@@ -805,7 +805,7 @@
           ```
   * If you want the code to run before the action manager is called on the `client` side:
     * For example if you need to do something on the Ui first - like ask the user for a file to upload
-    * In the `client` solution open the `{{CsSystemCode}}.client.{{ClientPlatformTarget}}.aspnetcore.net` project in the solution explorer:
+    * In the `client` solution open the `{{CsSystemCode}}.client.{{ClientPlatformTarget}}.net` project in the solution explorer:
       * Open the `CsViewModels` folder:
         * Check if there is already a `{{CsSystemCode}}{{CsConceptCode}}CsActionManagerT.cs` file - if there is not then:
           * Create it

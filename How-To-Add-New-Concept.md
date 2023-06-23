@@ -2,7 +2,7 @@
 ## How To
 
 ### Add a new Concept
-* In your Systems Cornerstone Workbook:
+* In your `Systems Cornerstone Workbook`:
   * Add a new row to the `CsConcept` sheet with the properties for the concept
   * Ensure to choose a unique `Id` and `Code` for it
   * Add new row(s) to the `CsConceptAspect` sheet for each aspect/property of the concept

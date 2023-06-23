@@ -38,7 +38,7 @@
         * `{{CsConceptCode}}PreGeneratedLayoutCsViewTBase.cs`
           * This is the base class for the code behind for the view that will be rendered when the user navigates to this view
           * Here you can put any additional code that is needed for this view - e.g. methods to handle events from the razor page
-        * Copy those into the `LayoutCsViews` folder
+        * `MOVE` those into the `LayoutCsViews` folder
         * Update the namespace of the files to be `{{CsSystemCode}}.client.{{ClientPlatformTarget}}.net.LayoutCsViews`
         * Rename those files and there classes into the following format:
           * `{{CsConceptCode}}LayoutCsViewT.razor`

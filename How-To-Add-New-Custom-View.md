@@ -26,6 +26,7 @@
       * ExtraExtraLarge
     * `IsActive` determines if the view is active or not - if not active then it will not be shown in the Ui regardless of other settings
     * `IsNew` determines if the row is new to to the system in this version or not - if this is false it will generate a update call in the version migration rather than a create call
+  * Save the workbook
 * Run your systems Source Dynamo script to generate the code for all the above
 * Open systems client solution `{{CsSystemCode}}.client.{{ClientPlatformTarget}}.net` in your chosen `ide` - here after referred to as the `client` solution
   * If the `CsConcept` this view is for is a `normal` model that will be used for `CRUD`:
@@ -45,6 +46,11 @@
         * Open the `{{CsConceptCode}}LayoutCsViewT.razor` file and update the `@inherits` line to be:
           * `@inherits {{CsConceptCode}}LayoutCsViewTBase`
         * Now you can make any further custom changes to the generated view that you wish to make
+    * In your `Systems Cornerstone Workbook`:
+      *  Add a edit the row in the `CsView` sheet:
+        * `IsPreGeneratedView` set this to `false`
+      * Save the workbook
+    * Run your systems Source Dynamo script to see that it doesn't generate the code for all the above any more as its no longer configured as a generated view
   * If the `CsConcept` this view is for is a helper model:
     * In the `client` solution open the `{{CsSystemCode}}.client.{{ClientPlatformTarget}}.net` project in the solution explorer open the `LayoutCsViews` folder:
       * For `Blazor` Targets:

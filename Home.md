@@ -26,5 +26,8 @@ Whether you're building a new system, or modernizing an existing system, Corners
 ## Cornerstone Workbook
 [System Workbook](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/System-Workbook)
 
+## Diagrams
+[Diagrams](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/Diagrams)
+
 ## FAQ
 [How To](https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk/wiki/How-To)

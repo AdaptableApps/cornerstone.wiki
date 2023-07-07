@@ -70,7 +70,7 @@ You will need to set the following environment variables in your Windows environ
 
 | Variable        | Value                               |
 | --------------- | ----------------------------------- |
-| CORNERSTONE_SDK | c:\aa\adaptableapps-cornerstone-sdk |
+| CORNERSTONE_PUBLIC_ROOT | c:\aa\cornerstone |
 
 ### Regional Settings
 
@@ -86,17 +86,17 @@ Create a folder in your `src` folder for the Cornerstone code gen data spreadshe
 %{CsSystemCode}_ROOT%\{CsSystemCode}.code.gen\Data
 ```
 
-Then copy the file `%CORNERSTONE_SDK%\codegen\{CsSystemCode}.code.gen.data_{CsSystemCode}_0000000_1000.xlsx`
+Then copy the file `%CORNERSTONE_PUBLIC_ROOT%\codegen\{CsSystemCode}.code.gen.data_{CsSystemCode}_0000000_1000.xlsx`
 
 Paste the file to your folder `%{CsSystemCode}_ROOT%\{CsSystemCode}.code.gen\Data\`
 
 In the `%{CsSystemCode}_ROOT%\scripts` folder add a script called `cscli_codegen_{CsSystemCode}_release.bat` with the following text :
 
 ```
-dotnet "%CORNERSTONE_SDK%\tools\aa.cs.devops.cscli.net\bin\Release\net5.0\cscli.dll" action=codegen codegendatafile="%{CsSystemCode}_ROOT%\{CsSystemCode}.code.gen\Data\{CsSystemCode}.code.gen.data_{CsSystemCode}_0000000_1000.xlsx" productrootpath=%{CsSystemCode}_ROOT%
+dotnet "%CORNERSTONE_PUBLIC_ROOT%\tools\aa.cs.devops.cscli.net\bin\Release\net5.0\cscli.dll" action=codegen codegendatafile="%{CsSystemCode}_ROOT%\{CsSystemCode}.code.gen\Data\{CsSystemCode}.code.gen.data_{CsSystemCode}_0000000_1000.xlsx" productrootpath=%{CsSystemCode}_ROOT%
 ```
 
-Fill in the data in the file `%CORNERSTONE_SDK%\codegen\{CsSystemCode}.code.gen.data_{CsSystemCode}_0000000_1000.xlsx`
+Fill in the data in the file `%CORNERSTONE_PUBLIC_ROOT%\codegen\{CsSystemCode}.code.gen.data_{CsSystemCode}_0000000_1000.xlsx`
 
 Then you can run the code generator to generate all the code in your Cornerstone system's projects:
 

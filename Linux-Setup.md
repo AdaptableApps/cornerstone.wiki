@@ -53,7 +53,7 @@ Ensure the git cli is installed for your chosen development operating system:
 You will need to set the following initial environment variables in your macOS **.bashrc** or **.zshrc** file:
 `export DEV_HOME=$HOME/code
 export AA_ROOT=$DEV_HOME/aa
-export CORNERSTONE_SDK=$AA_ROOT/adaptableapps-cornerstone-sdk`
+export CORNERSTONE_PUBLIC_ROOT=$AA_ROOT/cornerstone`
 
 Source your **.bashrc** or **.zshrc** file to make the environment variables available in your current terminal session:
 `source ~/.bashrc`
@@ -62,7 +62,7 @@ or
 
 ###Cornerstone SDK:
 Then clone this git repo into `$AA_ROOT` :
-https://github.com/AdaptableApps/adaptableapps-cornerstone-sdk.git
+https://github.com/AdaptableApps/cornerstone.git
 
 ### IDE's:
 Rider Ide (Highly recommended for productivity):

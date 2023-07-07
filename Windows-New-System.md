@@ -39,7 +39,7 @@ A folder in your `src` folder was created by the Cornerstone Cli for the Corners
 %{{CsSystemCode}}_ROOT%\{{CsSystemCode}}.code.gen\Data
 ```
 
-It also created the file `%CORNERSTONE_SDK%\codegen\{{CsSystemCode}}.code.gen.data_{{CsSystemCode}}_{{CsSystemVersion}}.xlsx`
+It also created the file `%CORNERSTONE_PUBLIC_ROOT%\codegen\{{CsSystemCode}}.code.gen.data_{{CsSystemCode}}_{{CsSystemVersion}}.xlsx`
 
 Paste the file to your folder `%{{CsSystemCode}}_ROOT%\{{CsSystemCode}}.code.gen\Data\`
 
@@ -49,7 +49,7 @@ In the `%{{CsSystemCode}}_ROOT%\scripts` folder add a script called `sourcedynam
 sourcedynamo action=codegen codegendatafile="%{{CsSystemCode}}_ROOT%\{{CsSystemCode}}.code.gen\Data\{CsSystemCode}.code.gen.data_{CsSystemCode}_{{CsSystemVersion}}.xlsx" productrootpath=%{CsSystemCode}_ROOT
 ```
 
-Fill in the data in the file `%CORNERSTONE_SDK%\codegen\{{CsSystemCode}}}.code.gen.data_{{CsSystemCode}}_{{CsSystemVersion}}.xlsx`
+Fill in the data in the file `%CORNERSTONE_PUBLIC_ROOT%\codegen\{{CsSystemCode}}}.code.gen.data_{{CsSystemCode}}_{{CsSystemVersion}}.xlsx`
 
 Then you can run the code generator to generate all the code in your Cornerstone system's projects:
 

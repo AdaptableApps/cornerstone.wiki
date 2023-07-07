@@ -59,7 +59,7 @@
       * Aspects only relevant for `Relation` sections:
         * `LayoutCsViewSectionRelationTClassName` - this is the name of the class that will be used to render the related concepts in the section
         * `FilterCsViewSectionCsConceptAspectCode` - this is the name of the `CsConceptAspectCode` that will be filtered on when displaying the related concepts in the section e.g. for invoice items this would be the `{{SystemCode}}InvoiceItem_InvoiceId` if that is the `Code` of the relevant `CsConceptAspect`
-        * `FilterCsDataManagerCsDataQueryKey` - this is the of the `CsDataQuery` that will be used to filter the related concepts in the section which can be used instead of `FilterCsViewSectionCsConceptAspectCode` if the filter is more complex
+        * `FilterCsDataQueryKey` - this is the of the `CsDataQuery` that will be used to filter the related concepts in the section which can be used instead of `FilterCsViewSectionCsConceptAspectCode` if the filter is more complex
         * `IsMultiSelectionEnabled` determines if a checkbox is shown next to each row in the section to allow for multiple rows to be selected at once which can then be used by an action.
       * `ViewSectionName` is the name of the section that will be displayed in the Ui
       * `ViewSectionOrder` is the order that the section will be displayed in the Ui

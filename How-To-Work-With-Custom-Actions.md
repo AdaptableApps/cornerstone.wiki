@@ -613,7 +613,7 @@
            {
              return await CastShared.{{OverridedCsActionName}}Async
              (
-               {{CsSystemCode::CamelCase}}CsContext: tkpCsContext,
+               {{CsSystemCode::CamelCase}}CsContext: {{CsSystemCode}}CsContext,
                {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id,
                initSelectedAndUiProperties
              );
@@ -715,7 +715,7 @@
            {
              return await CastShared.{{OverridedCsActionName}}Async
              (
-               {{CsSystemCode::CamelCase}}CsContext: tkpCsContext,
+               {{CsSystemCode::CamelCase}}CsContext: {{CsSystemCode}}CsContext,
                {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id,
                initSelectedAndUiProperties
              );
@@ -822,7 +822,7 @@
             )
             {
               var {{CsSystemCode::CamelCase}}CsContext = (I{{CsSystemCode}}CsContext) csContext;
-              using var csViewCsActionManagerT = tkpCsContext.{{CsSystemCode}}CsModelHelper.GetNewCsViewCsActionManagerT(callingCsActionManager: this.CsActionManager);
+              using var csViewCsActionManagerT = {{CsSystemCode}}CsContext.{{CsSystemCode}}CsModelHelper.GetNewCsViewCsActionManagerT(callingCsActionManager: this.CsActionManager);
               using var csViewNavigationRequestCsActionManagerT = csContext.CsModelHelper.GetNewCsViewNavigationRequestCsActionManagerT(callingCsActionManager: this.CsActionManager);
           
               await base.PerformActionAsync

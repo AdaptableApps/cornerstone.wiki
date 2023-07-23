@@ -34,6 +34,6 @@ Whether you're building a new system, or modernizing an existing system, Corners
 
 ### Releases
 
-[X.2011.3436](https://github.com/AdaptableApps/cornerstone/wiki/releases/X20113436)
+[X.2011.3436](https://github.com/AdaptableApps/cornerstone/wiki/Release-X-2011-3436)
 
-[X.2011.3437](https://github.com/AdaptableApps/cornerstone/wiki/releases/X20113437)
+[X.2011.3437](https://github.com/AdaptableApps/cornerstone/wiki/Release/X-2011-3437)

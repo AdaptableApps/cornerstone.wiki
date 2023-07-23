@@ -1,4 +1,5 @@
-# Cornerstone Framework Wiki
+  ![Cornerstone Low-Code Framework Wiki](./images/Cornerstone_Logo_White_On_Black.png)
+  
 ## New System
 
 You will need to decide on a `CsSystemCode` for your system. 
@@ -47,7 +48,7 @@ Paste the file to your folder `${{CsSystemCode}}_ROOT/{{CsSystemCode}}.code.gen/
 In the `${{CsSystemCode}}_ROOT/scripts` folder add a script called `sourcedynamo_codegen_{{CsSystemCode}}_release.sh` with the following text :
 
 ```
-sourcedynamo action=codegen codegendatafile="${{CsSystemCode}}_ROOT/{{CsSystemCode}}.code.gen/Data/{CsSystemCode}.code.gen.data_{CsSystemCode}_{{CsSystemVersion}}.xlsx" productrootpath=${CsSystemCode}_ROOT
+sudo sourcedynamo action=codegen codegendatafile="${{CsSystemCode}}_ROOT/{{CsSystemCode}}.code.gen/Data/{CsSystemCode}.code.gen.data_{CsSystemCode}_{{CsSystemVersion}}.xlsx" productrootpath=${CsSystemCode}_ROOT
 ```
 
 Fill in the data in the file `$CORNERSTONE_PUBLIC_ROOT/codegen/{{CsSystemCode}}}.code.gen.data_{{CsSystemCode}}_{{CsSystemVersion}}.xlsx`
@@ -55,5 +56,5 @@ Fill in the data in the file `$CORNERSTONE_PUBLIC_ROOT/codegen/{{CsSystemCode}}}
 Then you can run the code generator to generate all the code in your Cornerstone system's projects:
 
 ```
-${{CsSystemCode}}_ROOT/scripts/sourcedynamo_codegen_{{CsSystemCode}}_release.bat
+${{CsSystemCode}}_ROOT/scripts/sourcedynamo_codegen_{{CsSystemCode}}_release.sh
 ```

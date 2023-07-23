@@ -24,3 +24,9 @@
 
 ## FAQ
 [How To](https://github.com/AdaptableApps/cornerstone/wiki/How-To)
+
+### Releases
+
+[X.2011.3436](https://github.com/AdaptableApps/cornerstone/wiki/releases/X.2011.3436)
+
+[X.2011.3437](https://github.com/AdaptableApps/cornerstone/wiki/releases/X.2011.3437)

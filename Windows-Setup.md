@@ -1,4 +1,5 @@
-# Cornerstone Framework Wiki
+  ![Cornerstone Low-Code Framework Wiki](./images/Cornerstone_Logo_White_On_Black.png)
+  
 ## Setup Windows for development
 
 ### Getting started
@@ -93,7 +94,7 @@ Paste the file to your folder `%{CsSystemCode}_ROOT%\{CsSystemCode}.code.gen\Dat
 In the `%{CsSystemCode}_ROOT%\scripts` folder add a script called `cscli_codegen_{CsSystemCode}_release.bat` with the following text :
 
 ```
-dotnet "%CORNERSTONE_PUBLIC_ROOT%\tools\aa.cs.devops.cscli.net\bin\Release\net5.0\cscli.dll" action=codegen codegendatafile="%{CsSystemCode}_ROOT%\{CsSystemCode}.code.gen\Data\{CsSystemCode}.code.gen.data_{CsSystemCode}_0000000_1000.xlsx" productrootpath=%{CsSystemCode}_ROOT%
+dotnet "%CORNERSTONE_PUBLIC_ROOT%\tools\aa.cs.console.net\bin\Release\net5.0\cscli.dll" action=codegen codegendatafile="%{CsSystemCode}_ROOT%\{CsSystemCode}.code.gen\Data\{CsSystemCode}.code.gen.data_{CsSystemCode}_0000000_1000.xlsx" productrootpath=%{CsSystemCode}_ROOT%
 ```
 
 Fill in the data in the file `%CORNERSTONE_PUBLIC_ROOT%\codegen\{CsSystemCode}.code.gen.data_{CsSystemCode}_0000000_1000.xlsx`

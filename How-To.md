@@ -1,4 +1,5 @@
-# Cornerstone Framework Wiki
+  ![Cornerstone Low-Code Framework Wiki](./images/Cornerstone_Logo_White_On_Black.png)
+  
 ## How To
 
 * [Add a new Concept](https://github.com/AdaptableApps/cornerstone/wiki/How-To-Add-New-Concept)

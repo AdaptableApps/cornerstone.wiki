@@ -1,4 +1,5 @@
-# Cornerstone Framework Wiki
+  ![Cornerstone Low-Code Framework Wiki](./images/Cornerstone_Logo_White_On_Black.png)
+  
 ## System Workbook
 
 When you create a new system using Cornerstone a excel workbook is created a folder within called `{{SystemCode_ROOT}}/src/{{CsSystemCode}}.code.gen/Data`. 

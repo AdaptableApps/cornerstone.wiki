@@ -1,4 +1,5 @@
-# Cornerstone Framework Wiki
+  ![Cornerstone Low-Code Framework Wiki](./images/Cornerstone_Logo_White_On_Black.png)
+  
 ## New System
 
 You will need to decide on a `CsSystemCode` for your system. 

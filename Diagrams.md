@@ -1,4 +1,5 @@
-# Cornerstone Framework Wiki
+![Cornerstone Low-Code Framework Wiki](https://www.adaptableapps.net/images/Cornerstone_Logo_v6_White_On_Black.svg)
+
 ## Diagrams
 
 ### Architecture

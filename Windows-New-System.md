@@ -1,4 +1,4 @@
-  ![Cornerstone Low-Code Framework Wiki](./images/Cornerstone_Logo_White_On_Black.png)
+![Cornerstone Low-Code Framework Wiki](https://www.adaptableapps.net/images/Cornerstone_Logo_v6_White_On_Black.svg)
   
 ## New System
 
@@ -9,12 +9,12 @@ It should be 3-5 characters long.
 e.g. if your company is called Acme and you are creating a CRM system then your code would be `amcrm`.
 
 ### Environment Variables
-You will need to set the following environment variables in your Windows environment variable settings (replacing {{CsSystemCode}} with your chosen system code):
+You will need to set the following environment variables in your Windows environment variable settings (replacing {{SystemCode}} with your chosen system code):
 
 | Variable                  | Value                                                  |
 | ------------------------- | ------------------------------------------------------ |
-| {{CsSystemCode}}_ROOT     | c:\{{MY_COMPANY_ROOT}}\{{CsSystemCode}}                |
-| {{CsSystemCode}}_PACKAGES | c:\{{MY_COMPANY_ROOT}}\{{CsSystemCode}}_ROOT%\packages |
+| {{SystemCode}}_ROOT     | c:\{{MY_COMPANY_ROOT}}\{{SystemCode}}                |
+| {{SystemCode}}_PACKAGES | c:\{{MY_COMPANY_ROOT}}\{{SystemCode}}_ROOT%\packages |
 
 ### Source Repo
 Create a new repo in your git provider (e.g. GitHub or GitLab or BitBucket) and clone it locally.
@@ -37,23 +37,23 @@ https:\\github.com\AdaptableApps\sourcedynamo-wiki.git
 A folder in your `src` folder was created by the Cornerstone Cli for the Cornerstone code gen data spreadsheet:
 
 ```
-%{{CsSystemCode}}_ROOT%\{{CsSystemCode}}.code.gen\Data
+%{{SystemCode}}_ROOT%\{{SystemCode}}.code.gen\Data
 ```
 
-It also created the file `%CORNERSTONE_PUBLIC_ROOT%\codegen\{{CsSystemCode}}.code.gen.data_{{CsSystemCode}}_{{CsSystemVersion}}.xlsx`
+It also created the file `%CORNERSTONE_PUBLIC_ROOT%\codegen\{{SystemCode}}.code.gen.data_{{SystemCode}}_{{SystemVersion}}.xlsx`
 
-Paste the file to your folder `%{{CsSystemCode}}_ROOT%\{{CsSystemCode}}.code.gen\Data\`
+Paste the file to your folder `%{{SystemCode}}_ROOT%\{{SystemCode}}.code.gen\Data\`
 
-In the `%{{CsSystemCode}}_ROOT%\scripts` folder add a script called `sourcedynamo_codegen_{{CsSystemCode}}_release.bat` with the following text :
+In the `%{{SystemCode}}_ROOT%\scripts` folder add a script called `sourcedynamo_codegen_{{SystemCode}}_release.bat` with the following text :
 
 ```
-sourcedynamo action=codegen codegendatafile="%{{CsSystemCode}}_ROOT%\{{CsSystemCode}}.code.gen\Data\{CsSystemCode}.code.gen.data_{CsSystemCode}_{{CsSystemVersion}}.xlsx" productrootpath=%{CsSystemCode}_ROOT
+sourcedynamo action=codegen codegendatafile="%{{SystemCode}}_ROOT%\{{SystemCode}}.code.gen\Data\{CsSystemCode}.code.gen.data_{CsSystemCode}_{{SystemVersion}}.xlsx" productrootpath=%{CsSystemCode}_ROOT
 ```
 
-Fill in the data in the file `%CORNERSTONE_PUBLIC_ROOT%\codegen\{{CsSystemCode}}}.code.gen.data_{{CsSystemCode}}_{{CsSystemVersion}}.xlsx`
+Fill in the data in the file `%CORNERSTONE_PUBLIC_ROOT%\codegen\{{SystemCode}}}.code.gen.data_{{SystemCode}}_{{SystemVersion}}.xlsx`
 
 Then you can run the code generator to generate all the code in your Cornerstone system's projects:
 
 ```
-%{{CsSystemCode}}_ROOT%\scripts\sourcedynamo_codegen_{{CsSystemCode}}_release.bat
+%{{SystemCode}}_ROOT%\scripts\sourcedynamo_codegen_{{SystemCode}}_release.bat
 ```

@@ -1,4 +1,4 @@
-  ![Cornerstone Low-Code Framework Wiki](./images/Cornerstone_Logo_White_On_Black.png)
+![Cornerstone Low-Code Framework Wiki](https://www.adaptableapps.net/images/Cornerstone_Logo_v6_White_On_Black.svg)
   
 ## How To
 
@@ -29,9 +29,9 @@
     * `IsNew` determines if the row is new to to the system in this version or not - if this is false it will generate a update call in the version migration rather than a create call
   * Save the workbook
 * Run your systems Source Dynamo script to generate the code for all the above
-* Open systems client solution `{{CsSystemCode}}.client.{{ClientPlatformTarget}}.net` in your chosen `ide` - here after referred to as the `client` solution
+* Open systems client solution `{{SystemCode}}.client.{{ClientPlatformTarget}}.net` in your chosen `ide` - here after referred to as the `client` solution
   * If the `CsConcept` this view is for is a `normal` model that will be used for `CRUD`:
-    * In the `client` solution open the `{{CsSystemCode}}.client.{{ClientPlatformTarget}}.net` project in the solution explorer open the `PreGeneratedLayoutCsViews` folder:
+    * In the `client` solution open the `{{SystemCode}}.client.{{ClientPlatformTarget}}.net` project in the solution explorer open the `PreGeneratedLayoutCsViews` folder:
       * For `Blazor` Targets:
         * You will see the following files:
         * `{{CsConceptCode}}PreGeneratedLayoutCsViewT.razor`
@@ -40,7 +40,7 @@
           * This is the base class for the code behind for the view that will be rendered when the user navigates to this view
           * Here you can put any additional code that is needed for this view - e.g. methods to handle events from the razor page
         * `MOVE` those into the `LayoutCsViews` folder
-        * Update the namespace of the files to be `{{CsSystemCode}}.client.{{ClientPlatformTarget}}.net.LayoutCsViews`
+        * Update the namespace of the files to be `{{SystemCode}}.client.{{ClientPlatformTarget}}.net.LayoutCsViews`
         * Rename those files and there classes into the following format:
           * `{{CsConceptCode}}LayoutCsViewT.razor`
           * `{{CsConceptCode}}LayoutCsViewTBase.cs`
@@ -53,7 +53,7 @@
       * Save the workbook
     * Run your systems Source Dynamo script to see that it doesn't generate the code for all the above any more as its no longer configured as a generated view
   * If the `CsConcept` this view is for is a helper model:
-    * In the `client` solution open the `{{CsSystemCode}}.client.{{ClientPlatformTarget}}.net` project in the solution explorer open the `LayoutCsViews` folder:
+    * In the `client` solution open the `{{SystemCode}}.client.{{ClientPlatformTarget}}.net` project in the solution explorer open the `LayoutCsViews` folder:
       * For `Blazor` Targets:
         * You will see the following files:
         * `{{CsConceptCode}}LayoutCsViewT.razor`

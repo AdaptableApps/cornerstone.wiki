@@ -1,4 +1,4 @@
-  ![Cornerstone Low-Code Framework Wiki](./images/Cornerstone_Logo_White_On_Black.png)
+![Cornerstone Low-Code Framework Wiki](https://www.adaptableapps.net/images/Cornerstone_Logo_v6_White_On_Black.svg)
   
 ## How To
 
@@ -25,19 +25,19 @@
     * `RestrictForCsActionCode` determines the action that must be the current action before this action is shown e.g. for the `Edit` action this would be `View` because you can't edit if you're not already viewing
     * `IsActive` determines if the action is active or not - if not active then it will not be shown in the Ui regardless of other settings
     * `IsNew` determines if the row is new to to the system in this version or not - if this is false it will generate a update call in the version migration rather than a create call
-  * Run your systems Source Dynamo scri{{CsSystemCode::CamelCase}} to generate the code for all the above
-  * Open your systems api solution `{{CsSystemCode}}.api.server.aspnetcore.net` in your chosen `ide` - here after referred to as the `server` solution
-  * Open systems client solution `{{CsSystemCode}}.client.{{ClientPlatformTarget}}.net` in your chosen `ide` - here after referred to as the `client` solution
+  * Run your systems Source Dynamo scri{{SystemCode::CamelCase}} to generate the code for all the above
+  * Open your systems api solution `{{SystemCode}}.api.server.aspnetcore.net` in your chosen `ide` - here after referred to as the `server` solution
+  * Open systems client solution `{{SystemCode}}.client.{{ClientPlatformTarget}}.net` in your chosen `ide` - here after referred to as the `client` solution
   
-  * In either solution open the `{{CsSystemCode}}.core.net` project in the solution explorer:
+  * In either solution open the `{{SystemCode}}.core.net` project in the solution explorer:
     * Open the `Interfaces` folder:
-      * Goto the `Interface` called `I{{CsSystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
+      * Goto the `Interface` called `I{{SystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
       * Add a method definition for your new action:
         ```csharp
            Task {{OverridedCsActionName}}Async
            (
-             I{{CsSystemCode}}CsContext {{CsSystemCode::CamelCase}}CsContext,
-             Guid {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id,
+             I{{SystemCode}}CsContext {{SystemCode::CamelCase}}CsContext,
+             Guid {{SystemCode::CamelCase}}{{CsConceptCode}}Id,
              DateTime? utcNow = null
            );
         ```
@@ -49,14 +49,14 @@
           ```
   
   * If you want the code to run `server` side (either for security or because of needing to run the code in a transaction):
-    * In the `server` solution open the `{{CsSystemCode}}.server.net` project in the solution explorer open the `CsActionManagers` folder:
-      * Goto the `class` called `{{CsSystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
+    * In the `server` solution open the `{{SystemCode}}.server.net` project in the solution explorer open the `CsActionManagers` folder:
+      * Goto the `class` called `{{SystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
       * Add your custom action method to this class:
         ```csharp
            public async Task {{OverridedCsActionName}}Async
            (
-             I{{CsSystemCode}}CsContext {{CsSystemCode::CamelCase}}CsContext,
-             Guid {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id,
+             I{{SystemCode}}CsContext {{SystemCode::CamelCase}}CsContext,
+             Guid {{SystemCode::CamelCase}}{{CsConceptCode}}Id,
              DateTime? utcNow = null
            )
            {
@@ -75,12 +75,12 @@
           object customPayload
         )
         {
-          var {{CsSystemCode::CamelCase}}CsContext = (I{{CsSystemCode}}CsContext) csContext;
-          var {{CsSystemCode::CamelCase}}{{CsConceptCode}} = csModel as {{CsSystemCode}}{{CsConceptCode}};
+          var {{SystemCode::CamelCase}}CsContext = (I{{SystemCode}}CsContext) csContext;
+          var {{SystemCode::CamelCase}}{{CsConceptCode}} = csModel as {{SystemCode}}{{CsConceptCode}};
 
-          if ({{CsSystemCode::CamelCase}}{{CsConceptCode}}?.IsIdNotEmpty() != true)
+          if ({{SystemCode::CamelCase}}{{CsConceptCode}}?.IsIdNotEmpty() != true)
           {
-            throw new CsBreakoutException("csModel is not of type {{CsSystemCode}}{{CsConceptCode}}!");
+            throw new CsBreakoutException("csModel is not of type {{SystemCode}}{{CsConceptCode}}!");
           }
 
           var runCsActionResult = new RunCsActionResult();
@@ -127,12 +127,12 @@
 
             switch (csActionCustomText)
             {
-              case nameof({{CsSystemCode}}CsEnums.{{CsSystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
+              case nameof({{SystemCode}}CsEnums.{{SystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
 
                 await {{OverridedCsActionName}}Async
                 (
-                  {{CsSystemCode::CamelCase}}CsContext: {{CsSystemCode::CamelCase}}CsContext,
-                  {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id: {{CsSystemCode::CamelCase}}{{CsConceptCode}}.Id,
+                  {{SystemCode::CamelCase}}CsContext: {{SystemCode::CamelCase}}CsContext,
+                  {{SystemCode::CamelCase}}{{CsConceptCode}}Id: {{SystemCode::CamelCase}}{{CsConceptCode}}.Id,
                   utcNow: DateTime.UtcNow
                 );
                 runCsActionResult.IsSuccessful = true;
@@ -145,14 +145,14 @@
             break;
           }
           ```
-    * In the `server` solution open the `{{CsSystemCode}}.api.server.net` project in the solution explorer open the `Controllers` folder:
-      * Goto the `class` called `{{CsSystemCode}}{{CsConceptCode}}Controller.cs` that has been generated
+    * In the `server` solution open the `{{SystemCode}}.api.server.net` project in the solution explorer open the `Controllers` folder:
+      * Goto the `class` called `{{SystemCode}}{{CsConceptCode}}Controller.cs` that has been generated
       * Add your controller custom action method to this class:
         ```csharp
         [HttpPost({{CsConceptCode}}.EndpointName_{{OverridedCsActionName}}Async)]
         public virtual async Task<string> {{OverridedCsActionName}}Async
         (
-          Guid {{CsSystemCode::CamelCase}}Id,
+          Guid {{SystemCode::CamelCase}}Id,
         )
         {
           CsRestResult csRestResult;
@@ -165,7 +165,7 @@
             {
               try
               {
-                var {{CsSystemCode::CamelCase}}CsContext = (I{{CsSystemCode}}CsContext) csContext;
+                var {{SystemCode::CamelCase}}CsContext = (I{{SystemCode}}CsContext) csContext;
     
                 var csRestBodyString = await this.GetRequestBodyAsStringAsync();
     
@@ -189,8 +189,8 @@
     
                 var result{{OverridedCsActionName}} = await castServerCsActionManagerT.{{OverridedCsActionName}}Async
                 (
-                  {{CsSystemCode::CamelCase}}CsContext: {{CsSystemCode::CamelCase}}CsContext,
-                  {{CsSystemCode::CamelCase}}Id: {{CsSystemCode::CamelCase}}Id
+                  {{SystemCode::CamelCase}}CsContext: {{SystemCode::CamelCase}}CsContext,
+                  {{SystemCode::CamelCase}}Id: {{SystemCode::CamelCase}}Id
                 );
     
                 var successful = csContext.CsModelHelper.IsModelNotNullAndIdNotEmpty(result{{OverridedCsActionName}});
@@ -228,14 +228,14 @@
           return GetRestResultAsStringForResponse(csRestResult: csRestResult);
         }        
         ```
-    * In the `client` solution open the `{{CsSystemCode}}.client.net` project in the solution explorer open the `CsActionManagers` folder:
-      * Goto the `class` called `{{CsSystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
+    * In the `client` solution open the `{{SystemCode}}.client.net` project in the solution explorer open the `CsActionManagers` folder:
+      * Goto the `class` called `{{SystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
       * Add your custom action method to this class:
         ```csharp
            public async Task {{OverridedCsActionName}}Async
            (
-             I{{CsSystemCode}}CsContext {{CsSystemCode::CamelCase}}CsContext,
-             Guid {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id,
+             I{{SystemCode}}CsContext {{SystemCode::CamelCase}}CsContext,
+             Guid {{SystemCode::CamelCase}}{{CsConceptCode}}Id,
              DateTime? utcNow = null
            )
            {
@@ -259,7 +259,7 @@
                (
                  csContext: csContext,
                  persistenceCsDatabaseEnum: {{CsConceptCode}}.StaticDefaultTargetPersistenceCsDatabaseEnum,
-                 customEndpointName: {{CsConceptCode}}.EndpointName_{{OverridedCsActionName}}Async + "/" + {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id,
+                 customEndpointName: {{CsConceptCode}}.EndpointName_{{OverridedCsActionName}}Async + "/" + {{SystemCode::CamelCase}}{{CsConceptCode}}Id,
                  postObject: null,
                  allowCors: csContext.CsServerConfiguration.AllowCors,
                  allowCredentials: csContext.CsServerConfiguration.AllowCredentials
@@ -322,12 +322,12 @@
           object customPayload
         )
         {
-          var {{CsSystemCode::CamelCase}}CsContext = (I{{CsSystemCode}}CsContext) csContext;
-          var {{CsSystemCode::CamelCase}}{{CsConceptCode}} = csModel as {{CsSystemCode}}{{CsConceptCode}};
+          var {{SystemCode::CamelCase}}CsContext = (I{{SystemCode}}CsContext) csContext;
+          var {{SystemCode::CamelCase}}{{CsConceptCode}} = csModel as {{SystemCode}}{{CsConceptCode}};
 
-          if ({{CsSystemCode::CamelCase}}{{CsConceptCode}}?.IsIdNotEmpty() != true)
+          if ({{SystemCode::CamelCase}}{{CsConceptCode}}?.IsIdNotEmpty() != true)
           {
-            throw new CsBreakoutException("csModel is not of type {{CsSystemCode}}{{CsConceptCode}}!");
+            throw new CsBreakoutException("csModel is not of type {{SystemCode}}{{CsConceptCode}}!");
           }
 
           var runCsActionResult = new RunCsActionResult();
@@ -374,12 +374,12 @@
 
             switch (csActionCustomText)
             {
-              case nameof({{CsSystemCode}}CsEnums.{{CsSystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
+              case nameof({{SystemCode}}CsEnums.{{SystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
 
                 await {{OverridedCsActionName}}Async
                 (
-                  {{CsSystemCode::CamelCase}}CsContext: {{CsSystemCode::CamelCase}}CsContext,
-                  {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id: {{CsSystemCode::CamelCase}}{{CsConceptCode}}.Id,
+                  {{SystemCode::CamelCase}}CsContext: {{SystemCode::CamelCase}}CsContext,
+                  {{SystemCode::CamelCase}}{{CsConceptCode}}Id: {{SystemCode::CamelCase}}{{CsConceptCode}}.Id,
                   utcNow: DateTime.UtcNow
                 );
                 runCsActionResult.IsSuccessful = true;
@@ -394,14 +394,14 @@
           ```
   
   * If you want the code to run `client` side ONLY:
-    * In the `client` solution open the `{{CsSystemCode}}.client.net` project in the solution explorer open the `CsActionManagers` folder:
-      * Goto the `class` called `{{CsSystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
+    * In the `client` solution open the `{{SystemCode}}.client.net` project in the solution explorer open the `CsActionManagers` folder:
+      * Goto the `class` called `{{SystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
       * Add your custom action method to this class:
         ```csharp
            public async Task {{OverridedCsActionName}}Async
            (
-             I{{CsSystemCode}}CsContext {{CsSystemCode::CamelCase}}CsContext,
-             Guid {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id,
+             I{{SystemCode}}CsContext {{SystemCode::CamelCase}}CsContext,
+             Guid {{SystemCode::CamelCase}}{{CsConceptCode}}Id,
              DateTime? utcNow = null
            )
            {
@@ -420,12 +420,12 @@
           object customPayload
         )
         {
-          var {{CsSystemCode::CamelCase}}CsContext = (I{{CsSystemCode}}CsContext) csContext;
-          var {{CsSystemCode::CamelCase}}{{CsConceptCode}} = csModel as {{CsSystemCode}}{{CsConceptCode}};
+          var {{SystemCode::CamelCase}}CsContext = (I{{SystemCode}}CsContext) csContext;
+          var {{SystemCode::CamelCase}}{{CsConceptCode}} = csModel as {{SystemCode}}{{CsConceptCode}};
 
-          if ({{CsSystemCode::CamelCase}}{{CsConceptCode}}?.IsIdNotEmpty() != true)
+          if ({{SystemCode::CamelCase}}{{CsConceptCode}}?.IsIdNotEmpty() != true)
           {
-            throw new CsBreakoutException("csModel is not of type {{CsSystemCode}}{{CsConceptCode}}!");
+            throw new CsBreakoutException("csModel is not of type {{SystemCode}}{{CsConceptCode}}!");
           }
 
           var runCsActionResult = new RunCsActionResult();
@@ -471,12 +471,12 @@
 
             switch (csActionCustomText)
             {
-              case nameof({{CsSystemCode}}CsEnums.{{CsSystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
+              case nameof({{SystemCode}}CsEnums.{{SystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
 
                 await {{OverridedCsActionName}}Async
                 (
-                  {{CsSystemCode::CamelCase}}CsContext: {{CsSystemCode::CamelCase}}CsContext,
-                  {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id: {{CsSystemCode::CamelCase}}{{CsConceptCode}}.Id,
+                  {{SystemCode::CamelCase}}CsContext: {{SystemCode::CamelCase}}CsContext,
+                  {{SystemCode::CamelCase}}{{CsConceptCode}}Id: {{SystemCode::CamelCase}}{{CsConceptCode}}.Id,
                   utcNow: DateTime.UtcNow
                 );
                 runCsActionResult.IsSuccessful = true;
@@ -489,14 +489,14 @@
             break;
           }
           ```
-    * In the `server` solution open the `{{CsSystemCode}}.server.net` project in the solution explorer open the `CsActionManagers` folder:
-      * Goto the `class` called `{{CsSystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
+    * In the `server` solution open the `{{SystemCode}}.server.net` project in the solution explorer open the `CsActionManagers` folder:
+      * Goto the `class` called `{{SystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
       * Add your custom action method to this class:
         ```csharp
            public Task {{OverridedCsActionName}}Async
            (
-             I{{CsSystemCode}}CsContext {{CsSystemCode::CamelCase}}CsContext,
-             Guid {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id,
+             I{{SystemCode}}CsContext {{SystemCode::CamelCase}}CsContext,
+             Guid {{SystemCode::CamelCase}}{{CsConceptCode}}Id,
              DateTime? utcNow = null
            )
            {
@@ -515,12 +515,12 @@
           object customPayload
         )
         {
-          var {{CsSystemCode::CamelCase}}CsContext = (I{{CsSystemCode}}CsContext) csContext;
-          var {{CsSystemCode::CamelCase}}{{CsConceptCode}} = csModel as {{CsSystemCode}}{{CsConceptCode}};
+          var {{SystemCode::CamelCase}}CsContext = (I{{SystemCode}}CsContext) csContext;
+          var {{SystemCode::CamelCase}}{{CsConceptCode}} = csModel as {{SystemCode}}{{CsConceptCode}};
 
-          if ({{CsSystemCode::CamelCase}}{{CsConceptCode}}?.IsIdNotEmpty() != true)
+          if ({{SystemCode::CamelCase}}{{CsConceptCode}}?.IsIdNotEmpty() != true)
           {
-            throw new CsBreakoutException("csModel is not of type {{CsSystemCode}}{{CsConceptCode}}!");
+            throw new CsBreakoutException("csModel is not of type {{SystemCode}}{{CsConceptCode}}!");
           }
 
           var runCsActionResult = new RunCsActionResult();
@@ -566,12 +566,12 @@
 
             switch (csActionCustomText)
             {
-              case nameof({{CsSystemCode}}CsEnums.{{CsSystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
+              case nameof({{SystemCode}}CsEnums.{{SystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
 
                 await {{OverridedCsActionName}}Async
                 (
-                  {{CsSystemCode::CamelCase}}CsContext: {{CsSystemCode::CamelCase}}CsContext,
-                  {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id: {{CsSystemCode::CamelCase}}{{CsConceptCode}}.Id,
+                  {{SystemCode::CamelCase}}CsContext: {{SystemCode::CamelCase}}CsContext,
+                  {{SystemCode::CamelCase}}{{CsConceptCode}}Id: {{SystemCode::CamelCase}}{{CsConceptCode}}.Id,
                   utcNow: DateTime.UtcNow
                 );
                 runCsActionResult.IsSuccessful = true;
@@ -586,36 +586,36 @@
           ```
 
   * If you want the code to be `SHARED` between `client` and `server`:
-    * In either solution open the `{{CsSystemCode}}.core.net` project in the solution explorer:
+    * In either solution open the `{{SystemCode}}.core.net` project in the solution explorer:
       * Open the `CsActionManagerTShared` folder:
-        * Goto the `class` called `{{CsSystemCode}}{{CsConceptCode}}CsActionManagerTShared.cs` that has been generated
+        * Goto the `class` called `{{SystemCode}}{{CsConceptCode}}CsActionManagerTShared.cs` that has been generated
         * Add a method definition for your new action:
           ```csharp
              public async Task {{OverridedCsActionName}}Async
              (
-               I{{CsSystemCode}}CsContext {{CsSystemCode::CamelCase}}CsContext,
-               Guid {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id,
+               I{{SystemCode}}CsContext {{SystemCode::CamelCase}}CsContext,
+               Guid {{SystemCode::CamelCase}}{{CsConceptCode}}Id,
                DateTime? utcNow = null
              )
              {
                //TODO: Add your custom action code here
              }
           ```
-    * In the `server` solution open the `{{CsSystemCode}}.server.net` project in the solution explorer open the `CsActionManagers` folder:
-      * Goto the `class` called `{{CsSystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
+    * In the `server` solution open the `{{SystemCode}}.server.net` project in the solution explorer open the `CsActionManagers` folder:
+      * Goto the `class` called `{{SystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
       * Add your custom action method to this class:
         ```csharp
            public async Task {{OverridedCsActionName}}Async
            (
-             I{{CsSystemCode}}CsContext {{CsSystemCode::CamelCase}}CsContext,
-             Guid {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id,
+             I{{SystemCode}}CsContext {{SystemCode::CamelCase}}CsContext,
+             Guid {{SystemCode::CamelCase}}{{CsConceptCode}}Id,
              DateTime? utcNow = null
            )
            {
              return await CastShared.{{OverridedCsActionName}}Async
              (
-               {{CsSystemCode::CamelCase}}CsContext: {{CsSystemCode}}CsContext,
-               {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id,
+               {{SystemCode::CamelCase}}CsContext: {{SystemCode}}CsContext,
+               {{SystemCode::CamelCase}}{{CsConceptCode}}Id,
                initSelectedAndUiProperties
              );
            }
@@ -632,12 +632,12 @@
           object customPayload
         )
         {
-          var {{CsSystemCode::CamelCase}}CsContext = (I{{CsSystemCode}}CsContext) csContext;
-          var {{CsSystemCode::CamelCase}}{{CsConceptCode}} = csModel as {{CsSystemCode}}{{CsConceptCode}};
+          var {{SystemCode::CamelCase}}CsContext = (I{{SystemCode}}CsContext) csContext;
+          var {{SystemCode::CamelCase}}{{CsConceptCode}} = csModel as {{SystemCode}}{{CsConceptCode}};
 
-          if ({{CsSystemCode::CamelCase}}{{CsConceptCode}}?.IsIdNotEmpty() != true)
+          if ({{SystemCode::CamelCase}}{{CsConceptCode}}?.IsIdNotEmpty() != true)
           {
-            throw new CsBreakoutException("csModel is not of type {{CsSystemCode}}{{CsConceptCode}}!");
+            throw new CsBreakoutException("csModel is not of type {{SystemCode}}{{CsConceptCode}}!");
           }
 
           var runCsActionResult = new RunCsActionResult();
@@ -684,12 +684,12 @@
 
             switch (csActionCustomText)
             {
-              case nameof({{CsSystemCode}}CsEnums.{{CsSystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
+              case nameof({{SystemCode}}CsEnums.{{SystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
 
                 await {{OverridedCsActionName}}Async
                 (
-                  {{CsSystemCode::CamelCase}}CsContext: {{CsSystemCode::CamelCase}}CsContext,
-                  {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id: {{CsSystemCode::CamelCase}}{{CsConceptCode}}.Id,
+                  {{SystemCode::CamelCase}}CsContext: {{SystemCode::CamelCase}}CsContext,
+                  {{SystemCode::CamelCase}}{{CsConceptCode}}Id: {{SystemCode::CamelCase}}{{CsConceptCode}}.Id,
                   utcNow: DateTime.UtcNow
                 );
                 runCsActionResult.IsSuccessful = true;
@@ -703,21 +703,21 @@
           }
           ```
 
-    * In the `client` solution open the `{{CsSystemCode}}.client.net` project in the solution explorer open the `CsActionManagers` folder:
-      * Goto the `class` called `{{CsSystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
+    * In the `client` solution open the `{{SystemCode}}.client.net` project in the solution explorer open the `CsActionManagers` folder:
+      * Goto the `class` called `{{SystemCode}}{{CsConceptCode}}CsActionManagerT.cs` that has been generated
       * Add your custom action method to this class:
         ```csharp
            public async Task {{OverridedCsActionName}}Async
            (
-             I{{CsSystemCode}}CsContext {{CsSystemCode::CamelCase}}CsContext,
-             Guid {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id,
+             I{{SystemCode}}CsContext {{SystemCode::CamelCase}}CsContext,
+             Guid {{SystemCode::CamelCase}}{{CsConceptCode}}Id,
              DateTime? utcNow = null
            )
            {
              return await CastShared.{{OverridedCsActionName}}Async
              (
-               {{CsSystemCode::CamelCase}}CsContext: {{CsSystemCode}}CsContext,
-               {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id,
+               {{SystemCode::CamelCase}}CsContext: {{SystemCode}}CsContext,
+               {{SystemCode::CamelCase}}{{CsConceptCode}}Id,
                initSelectedAndUiProperties
              );
            }
@@ -734,12 +734,12 @@
           object customPayload
         )
         {
-          var {{CsSystemCode::CamelCase}}CsContext = (I{{CsSystemCode}}CsContext) csContext;
-          var {{CsSystemCode::CamelCase}}{{CsConceptCode}} = csModel as {{CsSystemCode}}{{CsConceptCode}};
+          var {{SystemCode::CamelCase}}CsContext = (I{{SystemCode}}CsContext) csContext;
+          var {{SystemCode::CamelCase}}{{CsConceptCode}} = csModel as {{SystemCode}}{{CsConceptCode}};
 
-          if ({{CsSystemCode::CamelCase}}{{CsConceptCode}}?.IsIdNotEmpty() != true)
+          if ({{SystemCode::CamelCase}}{{CsConceptCode}}?.IsIdNotEmpty() != true)
           {
-            throw new CsBreakoutException("csModel is not of type {{CsSystemCode}}{{CsConceptCode}}!");
+            throw new CsBreakoutException("csModel is not of type {{SystemCode}}{{CsConceptCode}}!");
           }
 
           var runCsActionResult = new RunCsActionResult();
@@ -786,12 +786,12 @@
 
             switch (csActionCustomText)
             {
-              case nameof({{CsSystemCode}}CsEnums.{{CsSystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
+              case nameof({{SystemCode}}CsEnums.{{SystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
 
                 await {{OverridedCsActionName}}Async
                 (
-                  {{CsSystemCode::CamelCase}}CsContext: {{CsSystemCode::CamelCase}}CsContext,
-                  {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id: {{CsSystemCode::CamelCase}}{{CsConceptCode}}.Id,
+                  {{SystemCode::CamelCase}}CsContext: {{SystemCode::CamelCase}}CsContext,
+                  {{SystemCode::CamelCase}}{{CsConceptCode}}Id: {{SystemCode::CamelCase}}{{CsConceptCode}}.Id,
                   utcNow: DateTime.UtcNow
                 );
                 runCsActionResult.IsSuccessful = true;
@@ -806,9 +806,9 @@
           ```
   * If you want the code to run before the action manager is called on the `client` side:
     * For example if you need to do something on the Ui first - like ask the user for a file to upload
-    * In the `client` solution open the `{{CsSystemCode}}.client.{{ClientPlatformTarget}}.net` project in the solution explorer:
+    * In the `client` solution open the `{{SystemCode}}.client.{{ClientPlatformTarget}}.net` project in the solution explorer:
       * Open the `CsViewModels` folder:
-        * Check if there is already a `{{CsSystemCode}}{{CsConceptCode}}CsActionManagerT.cs` file - if there is not then:
+        * Check if there is already a `{{SystemCode}}{{CsConceptCode}}CsActionManagerT.cs` file - if there is not then:
           * Create it
           * Change it to inherit from the base class:  
             ```csharp
@@ -822,8 +822,8 @@
               CsActionContainer csActionContainer
             )
             {
-              var {{CsSystemCode::CamelCase}}CsContext = (I{{CsSystemCode}}CsContext) csContext;
-              using var csViewCsActionManagerT = {{CsSystemCode}}CsContext.{{CsSystemCode}}CsModelHelper.GetNewCsViewCsActionManagerT(callingCsActionManager: this.CsActionManager);
+              var {{SystemCode::CamelCase}}CsContext = (I{{SystemCode}}CsContext) csContext;
+              using var csViewCsActionManagerT = {{SystemCode}}CsContext.{{SystemCode}}CsModelHelper.GetNewCsViewCsActionManagerT(callingCsActionManager: this.CsActionManager);
               using var csViewNavigationRequestCsActionManagerT = csContext.CsModelHelper.GetNewCsViewNavigationRequestCsActionManagerT(callingCsActionManager: this.CsActionManager);
           
               await base.PerformActionAsync
@@ -851,15 +851,15 @@
             ```
           * In the `PerformActionAsync` method add the following case to the inner switch:
             ```csharp
-            case nameof({{CsSystemCode}}CsEnums.{{CsSystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
+            case nameof({{SystemCode}}CsEnums.{{SystemCode}}CsActionCustomEnum.{{OverridedCsActionName}}):
           
               //TODO: Add custom code you want to run before calling the action manager
           
               await {{OverridedCsActionName}}Async
               (
-                {{CsSystemCode::CamelCase}}CsContext: {{CsSystemCode::CamelCase}}CsContext,
+                {{SystemCode::CamelCase}}CsContext: {{SystemCode::CamelCase}}CsContext,
                 csActionContainer: csActionContainer,
-                {{CsSystemCode::CamelCase}}{{CsConceptCode}}Id: {{CsSystemCode::CamelCase}}{{CsConceptCode}}.Id,
+                {{SystemCode::CamelCase}}{{CsConceptCode}}Id: {{SystemCode::CamelCase}}{{CsConceptCode}}.Id,
                 utcNow: DateTime.UtcNow
               );
               break;

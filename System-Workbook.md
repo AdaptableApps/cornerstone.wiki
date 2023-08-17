@@ -1,9 +1,9 @@
-  ![Cornerstone Low-Code Framework Wiki](./images/Cornerstone_Logo_White_On_Black.png)
+![Cornerstone Low-Code Framework Wiki](https://www.adaptableapps.net/images/Cornerstone_Logo_v6_White_On_Black.svg)
   
 ## System Workbook
 
-When you create a new system using Cornerstone a excel workbook is created a folder within called `{{SystemCode_ROOT}}/src/{{CsSystemCode}}.code.gen/Data`. 
-The workbook is named `{{CsSystemCode}}.code.gen.data_{{CsSystemNameFileNameFriendly}}_{{CsSystemVersionPaddedFileNameFriendly}}code.gen.xlsx`
+When you create a new system using Cornerstone a excel workbook is created a folder within called `{{SystemCode_ROOT}}/src/{{SystemCode}}.code.gen/Data`. 
+The workbook is named `{{SystemCode}}.code.gen.data_{{SystemNameFileNameFriendly}}_{{SystemVersionPaddedFileNameFriendly}}code.gen.xlsx`
 This workbook contains a worksheet for each project in your system. Each worksheet contains a list of the files that are generated for that project. 
 The workbook also contains worksheets for all the Cornerstone models that allow you to define your system in a structured way.
 You are also able to add your own worksheets to the workbook to be able to pre-pid your system with your own models data.
@@ -11,18 +11,18 @@ You are also able to add your own worksheets to the workbook to be able to pre-p
 The following Cornerstone model sheets are created by default:
 
 ### Config
-* CsSystemCode
+* SystemCode
   * The system code you have chosen for your system.
-* CsSystemName
+* SystemName
   * The name of your system.
-* CsSystemVersion
+* SystemVersion
   * the version of this system data contained in this workbook
-* CsSystemVersionPaddedFileNameFriendly
-  * CsSystemVersion formatted to be file name friendly
-* CodeRootPathEnvironmentVariable
-  * The name of the environment variable that contains the path to the root folder of your system. (usually {{CsSystemCode}}_ROOT)) 
-* IsReady
-  * A flag to indicate if the system is ready to be built. (usually set to false until you have completed the system data)
+* SystemVersionPaddedFileNameFriendly
+  * SystemVersion formatted to be file name friendly
+* SystemCodeRootPathEnvironmentVariable
+  * The name of the environment variable that contains the path to the root folder of your system. (usually {{SystemCode}}_ROOT)) 
+* SystemVersionIsReady
+  * A flag to indicate if the system version is ready to be built. (usually set to false until you have completed the system version data)
 
 ### Sheets
 * List of all the sheets in the workbook that we will be generating version import code for.
@@ -48,7 +48,7 @@ The following Cornerstone model sheets are created by default:
 * This allows for definition of the Data Regions that are used in the system
 * This is critical for cloud deployments as the system needs to know what data region it is running in
 
-### {{CsSystemCode}}Region
+### {{SystemCode}}Region
 * This provides Regions that are user visible in the system with Friendly Names
 * Each record must relate to the corresponding CsDataRegion model
 
@@ -96,7 +96,7 @@ The following Cornerstone model sheets are created by default:
 * This allows for definition a Cornerstone User - which is the primary model to identify who the user is to Cornerstone
 * Prepid in here initial users for your system - normally super admin users
 
-### {{CsSystemCode}}User
+### {{SystemCode}}User
 * This allows for definition of your systems user
 * Its parent is CsUser
 * You can have additional aspects on this model that aren't provided by Cornerstones CsUser
@@ -106,7 +106,7 @@ The following Cornerstone model sheets are created by default:
 * This allows for definition of a Cornerstone Workspace - which is the primary model that allows a system to have data split by tenant both conceptually and physically in terms of persisteance
 * Prepid in here initial workspaces for your system
 
-### {{CsSystemCode}}Wks
+### {{SystemCode}}Wks
 * This allows for definition of your systems Workspace - which is the system specific model that allows a system to have data split by tenant both conceptually and physically in terms of persisteance
 * Its parent is CsWks
 * You can have additional aspects on this model that aren't provided by Cornerstones CsUser

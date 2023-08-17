@@ -14,9 +14,9 @@
   ![Client Hosted App Component Diagram](./diagrams/Cornerstone-System-Code-Architecture-Client-Hosted-App-Component-Diagram.svg)
 
 ### High Level
-* Client Hosted App Component
+* Recommended Client Hosted App Cloud Architecture on AWS
 
   ![Client Hosted App Component Diagram](./diagrams/Cornerstone-System-High-Level-Client-Hosted-App-Component-Diagram.svg)
-* Server Hosted App Component
+* Recommended Server Hosted App Cloud Architecture on AWS
 
   ![Server Hosted App Component Diagram](./diagrams/Cornerstone-System-High-Level-Server-Hosted-App-Component-Diagram.svg)

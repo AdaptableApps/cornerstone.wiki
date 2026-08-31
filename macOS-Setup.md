@@ -24,14 +24,12 @@ Cornerstone is primarily built on the dotnet framework (6.0 and above), which al
 ## Setting up macOS for development
 
 ### Latest dotnet installed:
-- `net6.0 LTS`:
-  * https://dotnet.microsoft.com/en-us/download/dotnet/6.0
-  * Ensure to update the workloads after installing by running in your terminal:
+- `net10.0 LTS`:
+  * https://dotnet.microsoft.com/en-us/download/dotnet/8.0
+  * Ensure to update the workloads after installing by running in your terminal if doing mobile or wasm development:
     - `dotnet workload install macos`
     - `dotnet workload install wasm-tools`
     - `dotnet workload install maui`
-- or `net7.0`:
-  * https://dotnet.microsoft.com/en-us/download/dotnet/7.0
 
 ### npm
 
@@ -54,8 +52,6 @@ Ensure the git cli is installed for your chosen development operating system:
   * https://code.visualstudio.com/download
   * **Recommended Extensions:**
     * PlantUML
-- Visual Studio for Mac:
-  * https://visualstudio.microsoft.com/vs/mac/
 
 ### Environment Variables
 You will need to set the following initial environment variables in your macOS **.bashrc** or **.zshrc** file:

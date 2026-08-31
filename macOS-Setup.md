@@ -25,7 +25,7 @@ Cornerstone is primarily built on the dotnet framework (6.0 and above), which al
 
 ### Latest dotnet installed:
 - `net10.0 LTS`:
-  * https://dotnet.microsoft.com/en-us/download/dotnet/8.0
+  * https://dotnet.microsoft.com/en-us/download/dotnet/10.0
   * Ensure to update the workloads after installing by running in your terminal if doing mobile or wasm development:
     - `dotnet workload install macos`
     - `dotnet workload install wasm-tools`
